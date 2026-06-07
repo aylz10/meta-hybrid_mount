@@ -12,6 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+[ ! -f "/dev/.esred" ] && exit 0
+[ -f "/dev/.mounted" ] && exit 0
+touch /dev/.mounted
 MODDIR="${0%/*}"
 BASE_DIR="/data/adb/hybrid-mount"
 RUN_DIR="$BASE_DIR/run"
@@ -40,6 +43,9 @@ STATUS=$?
 
 if [ "$STATUS" -eq 0 ] && [ -x /data/adb/ksud ]; then
   /data/adb/ksud kernel notify-module-mounted
+  echo "Mount completed successfully" >>"/data/adb/hybrid-mount/mm2.log"
+else
+  echo "Mount failed with exit code $EXIT_CODE" >>"/data/adb/hybrid-mount/mm2.log"
 fi
 
 exit "$STATUS"

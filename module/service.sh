@@ -12,7 +12,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-
+[ ! -f "/dev/.esred" ] && exit 0
+[ -f "/dev/.mounted_daemon" ] && exit 0
+touch /dev/.mounted_daemon
 CONFIG_FILE="/data/adb/hybrid-mount/config.toml"
 if [ -f "$CONFIG_FILE" ]; then
   MODE=$(grep -E '^\s*daemon_startup_mode\s*=' "$CONFIG_FILE" | sed 's/.*=\s*"\(.*\)".*/\1/')
